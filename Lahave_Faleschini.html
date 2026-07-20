@@ -1,392 +1,820 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Your Name | Portfolio</title>
-    <!-- Font Awesome for sleek icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-        }
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lahave Faleschini | Software Engineer Portfolio</title>
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <style>
+    /* ==========================================================================
+       1. CSS VARIABLES & THEME CONFIGURATION (ORIGINAL PALETTE PRESERVED)
+       ========================================================================== */
+    :root {
+      --bg-primary: #0a0f0d;
+      --bg-secondary: #121a16;
+      --bg-card: rgba(20, 32, 26, 0.65);
+      --bg-card-hover: rgba(28, 45, 36, 0.85);
+      --accent: #0d90dc;
+      --accent-glow: rgba(16, 120, 185, 0.3);
+      --accent-hover: #1376c7;
+      --text-primary: #f3f4f6;
+      --text-secondary: #9ca3af;
+      --border-color: rgba(16, 185, 129, 0.2);
+      --nav-bg: rgba(10, 15, 13, 0.85);
+      --shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
+      --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
 
-        body {
-            background-color: #ffffff;
-            color: #333333;
-            line-height: 1.6;
-        }
+    [data-theme="light"] {
+      --bg-primary: #f8fafc;
+      --bg-secondary: #ffffff;
+      --bg-card: rgba(255, 255, 255, 0.8);
+      --bg-card-hover: rgba(241, 245, 249, 1);
+      --accent: #0178f8;
+      --accent-glow: rgba(53, 153, 234, 0.2);
+      --accent-hover: #0f69ef;
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --border-color: rgba(5, 150, 105, 0.15);
+      --nav-bg: rgba(248, 250, 252, 0.85);
+      --shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.08);
+    }
 
-        /* Top Navigation Bar */
-        nav {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 1rem 10%;
-            background-color: #ffffff;
-            border-bottom: 1px solid #f0f0f0;
-            position: sticky;
-            top: 0;
-            z-index: 1000;
-        }
+    /* ==========================================================================
+       2. RESET & BASE STYLES
+       ========================================================================== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    }
 
-        .nav-logo {
-            font-weight: 700;
-            font-size: 1.2rem;
-            color: #222;
-            text-decoration: none;
-        }
+    html {
+      scroll-behavior: smooth;
+    }
 
-        .nav-links {
-            display: flex;
-            list-style: none;
-            gap: 1.5rem;
-            align-items: center;
-        }
+    body {
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      line-height: 1.6;
+      transition: var(--transition);
+      overflow-x: hidden;
+    }
 
-        .nav-links a {
-            text-decoration: none;
-            color: #555;
-            font-size: 0.95rem;
-            font-weight: 500;
-            transition: color 0.2s;
-        }
+    section {
+      padding: 5rem 10%;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
 
-        .nav-links a:hover {
-            color: #0A5C43;
-        }
+    .section-title {
+      font-size: 2rem;
+      font-weight: 700;
+      margin-bottom: 2.5rem;
+      text-align: center;
+      position: relative;
+    }
 
-        .nav-icons {
-            display: flex;
-            gap: 1rem;
-            color: #555;
-            cursor: pointer;
-        }
+    .section-title::after {
+      content: '';
+      display: block;
+      width: 60px;
+      height: 4px;
+      background: var(--accent);
+      margin: 0.5rem auto 0;
+      border-radius: 2px;
+    }
 
-        /* Hero / Profile Section with Teal Background */
-        .hero-banner {
-            background: linear-gradient(135deg, #073b2e 0%, #0A5C43 100%);
-            color: #ffffff;
-            padding: 4rem 10%;
-        }
+    /* ==========================================================================
+       3. NAVIGATION
+       ========================================================================== */
+    nav {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.2rem 10%;
+      background: var(--nav-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      z-index: 1000;
+      border-bottom: 1px solid var(--border-color);
+      transition: var(--transition);
+    }
 
-        .hero-container {
-            max-width: 1100px;
-            margin: 0 auto;
-            display: grid;
-            grid-template-columns: 280px 1fr;
-            gap: 4rem;
-            align-items: start;
-        }
+    .nav-logo {
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      text-decoration: none;
+      letter-spacing: -0.5px;
+    }
 
-        /* Left Column: Sidebar / Avatar */
-        .profile-sidebar {
-            text-align: center;
-        }
+    .nav-logo span {
+      color: var(--accent);
+    }
 
-        .avatar-container {
-            position: relative;
-            display: inline-block;
-            margin-bottom: 1.5rem;
-        }
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
 
-        .profile-avatar {
-            width: 180px;
-            height: 180px;
-            border-radius: 50%;
-            object-fit: cover;
-            border: 4px solid rgba(255, 255, 255, 0.2);
-        }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-secondary);
+      font-weight: 500;
+      transition: var(--transition);
+    }
 
-        /* Small coffee icon badge on avatar */
-        .avatar-badge {
-            position: absolute;
-            bottom: 10px;
-            right: 10px;
-            background-color: #111;
-            color: #fff;
-            width: 32px;
-            height: 32px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 0.9rem;
-            border: 2px solid #0A5C43;
-        }
+    .nav-links a:hover {
+      color: var(--accent);
+    }
 
-        .profile-name {
-            font-size: 1.6rem;
-            font-weight: 700;
-            margin-bottom: 0.2rem;
-        }
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 1.2rem;
+    }
 
-        .profile-subname {
-            font-size: 1.4rem;
-            font-weight: 500;
-            margin-bottom: 0.8rem;
-            opacity: 0.9;
-        }
+    .theme-toggle {
+      background: none;
+      border: none;
+      color: var(--text-primary);
+      font-size: 1.2rem;
+      cursor: pointer;
+      transition: var(--transition);
+      padding: 0.4rem;
+    }
 
-        .profile-title {
-            font-size: 1rem;
-            font-weight: 600;
-            opacity: 0.9;
-        }
+    .theme-toggle:hover {
+      color: var(--accent);
+      transform: rotate(15deg);
+    }
 
-        .profile-org {
-            font-size: 0.95rem;
-            opacity: 0.8;
-            margin-bottom: 1.5rem;
-        }
+    /* ==========================================================================
+       4. HERO SECTION
+       ========================================================================== */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 7rem;
+      gap: 4rem;
+    }
 
-        /* Social Icons */
-        .social-icons {
-            display: flex;
-            justify-content: center;
-            gap: 0.8rem;
-            flex-wrap: wrap;
-        }
+    .hero-content {
+      flex: 1;
+    }
 
-        .social-icons a {
-            color: rgba(255, 255, 255, 0.8);
-            font-size: 1.2rem;
-            text-decoration: none;
-            transition: color 0.2s, transform 0.2s;
-        }
+    .hero-subtitle {
+      color: var(--accent);
+      font-weight: 600;
+      font-size: 1.1rem;
+      margin-bottom: 0.5rem;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
 
-        .social-icons a:hover {
-            color: #ffffff;
-            transform: scale(1.1);
-        }
+    .hero-title {
+      font-size: 3.5rem;
+      font-weight: 800;
+      line-height: 1.1;
+      margin-bottom: 1rem;
+    }
 
-        /* Right Column: About Me Content */
-        .about-content h2 {
-            font-size: 2.2rem;
-            margin-bottom: 1.5rem;
-            font-weight: 700;
-        }
+    .hero-typewriter {
+      font-size: 1.5rem;
+      color: var(--text-secondary);
+      margin-bottom: 1.5rem;
+      min-height: 2.25rem;
+    }
 
-        .about-text {
-            font-size: 1.05rem;
-            line-height: 1.7;
-            opacity: 0.9;
-            margin-bottom: 2rem;
-        }
+    .typewriter-text {
+      color: var(--accent);
+      border-right: 2px solid var(--accent);
+      padding-right: 4px;
+      animation: blink 0.75s step-end infinite;
+    }
 
-        /* CV Button */
-        .cv-button {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.5rem;
-            background-color: rgba(255, 255, 255, 0.1);
-            color: #fff;
-            padding: 0.6rem 1.2rem;
-            border-radius: 6px;
-            text-decoration: none;
-            font-size: 0.9rem;
-            font-weight: 500;
-            border: 1px solid rgba(255, 255, 255, 0.3);
-            transition: background 0.2s;
-            margin-bottom: 3rem;
-        }
+    @keyframes blink {
+      from, to { border-color: transparent }
+      50% { border-color: var(--accent); }
+    }
 
-        .cv-button:hover {
-            background-color: rgba(255, 255, 255, 0.2);
-        }
+    .hero-description {
+      color: var(--text-secondary);
+      font-size: 1.05rem;
+      max-width: 550px;
+      margin-bottom: 2rem;
+    }
 
-        /* Split Grid: Interests & Education */
-        .info-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 2.5rem;
-            border-top: 1px solid rgba(255, 255, 255, 0.15);
-            padding-top: 2rem;
-        }
+    .hero-buttons {
+      display: flex;
+      gap: 1rem;
+      align-items: center;
+    }
 
-        .info-column h3 {
-            font-size: 1.3rem;
-            margin-bottom: 1.2rem;
-            font-weight: 600;
-        }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.8rem 1.6rem;
+      border-radius: 8px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: var(--transition);
+      cursor: pointer;
+    }
 
-        /* Interests List */
-        .interests-list {
-            list-style: none;
-        }
+    .btn-primary {
+      background: var(--accent);
+      color: white;
+      border: 1px solid var(--accent);
+      box-shadow: 0 4px 14px var(--accent-glow);
+    }
 
-        .interests-list li {
-            position: relative;
-            padding-left: 1.2rem;
-            margin-bottom: 0.6rem;
-            font-size: 0.95rem;
-            opacity: 0.9;
-        }
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      transform: translateY(-2px);
+    }
 
-        .interests-list li::before {
-            content: "•";
-            position: absolute;
-            left: 0;
-            color: rgba(255, 255, 255, 0.7);
-        }
+    .btn-secondary {
+      background: transparent;
+      color: var(--text-primary);
+      border: 1px solid var(--border-color);
+    }
 
-        /* Education List */
-        .education-list {
-            list-style: none;
-        }
+    .btn-secondary:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      transform: translateY(-2px);
+    }
 
-        .education-item {
-            display: flex;
-            gap: 0.8rem;
-            margin-bottom: 1rem;
-            font-size: 0.95rem;
-        }
+    .hero-avatar-container {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
 
-        .education-icon {
-            font-size: 1rem;
-            opacity: 0.8;
-            margin-top: 0.2rem;
-        }
+    .hero-avatar {
+      width: 280px;
+      height: 280px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid var(--accent);
+      box-shadow: 0 0 30px var(--accent-glow);
+      transition: var(--transition);
+    }
 
-        .edu-degree {
-            font-weight: 600;
-            opacity: 0.95;
-        }
+    .hero-avatar:hover {
+      transform: scale(1.03);
+      box-shadow: 0 0 40px var(--accent-glow);
+    }
 
-        .edu-school {
-            font-size: 0.85rem;
-            opacity: 0.8;
-        }
+    /* ==========================================================================
+       5. SKILLS SECTION
+       ========================================================================== */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 1.5rem;
+    }
 
-        /* Responsive adjustments */
-        @media (max-width: 850px) {
-            .hero-container {
-                grid-template-columns: 1fr;
-                gap: 2.5rem;
-            }
-            .profile-sidebar {
-                display: flex;
-                flex-direction: column;
-                align-items: center;
-            }
-            .info-grid {
-                grid-template-columns: 1fr;
-                gap: 2rem;
-            }
-            nav {
-                flex-direction: column;
-                gap: 1rem;
-            }
-        }
-    </style>
+    .skill-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      padding: 2rem 1.5rem;
+      border-radius: 12px;
+      text-align: center;
+      backdrop-filter: blur(10px);
+      transition: var(--transition);
+    }
+
+    .skill-card:hover {
+      background: var(--bg-card-hover);
+      transform: translateY(-8px);
+      border-color: var(--accent);
+      box-shadow: var(--shadow);
+    }
+
+    .skill-icon {
+      font-size: 2.5rem;
+      color: var(--accent);
+      margin-bottom: 1rem;
+    }
+
+    .skill-name {
+      font-weight: 700;
+      font-size: 1.1rem;
+    }
+
+    /* ==========================================================================
+       6. PROJECTS SECTION
+       ========================================================================== */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+    }
+
+    .project-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 2rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      backdrop-filter: blur(10px);
+      transition: var(--transition);
+    }
+
+    .project-card:hover {
+      transform: translateY(-8px);
+      border-color: var(--accent);
+      box-shadow: var(--shadow);
+    }
+
+    .project-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.2rem;
+    }
+
+    .project-links a {
+      color: var(--text-secondary);
+      font-size: 1.2rem;
+      margin-left: 0.8rem;
+      transition: var(--transition);
+    }
+
+    .project-links a:hover {
+      color: var(--accent);
+    }
+
+    .project-title {
+      font-size: 1.3rem;
+      font-weight: 700;
+      margin-bottom: 0.8rem;
+    }
+
+    .project-desc {
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+      margin-bottom: 1.5rem;
+      flex-grow: 1;
+    }
+
+    .project-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      list-style: none;
+    }
+
+    .project-tags li {
+      font-size: 0.8rem;
+      color: var(--accent);
+      background: rgba(16, 185, 129, 0.1);
+      padding: 0.2rem 0.6rem;
+      border-radius: 4px;
+      font-weight: 600;
+    }
+
+    /* ==========================================================================
+       7. EXPERIENCE & EDUCATION SECTION
+       ========================================================================== */
+    .timeline {
+      position: relative;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .timeline::after {
+      content: '';
+      position: absolute;
+      width: 2px;
+      background: var(--border-color);
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      margin-left: -1px;
+    }
+
+    .timeline-item {
+      padding: 10px 40px;
+      position: relative;
+      width: 50%;
+    }
+
+    .timeline-item::after {
+      content: '';
+      position: absolute;
+      width: 16px;
+      height: 16px;
+      right: -8px;
+      background-color: var(--bg-primary);
+      border: 3px solid var(--accent);
+      top: 15px;
+      border-radius: 50%;
+      z-index: 1;
+    }
+
+    .left { left: 0; }
+    .right { left: 50%; }
+
+    .right::after { left: -8px; }
+
+    .timeline-content {
+      padding: 1.5rem;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      backdrop-filter: blur(10px);
+    }
+
+    .timeline-date {
+      color: var(--accent);
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 0.3rem;
+    }
+
+    .timeline-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+    }
+
+    .timeline-subtitle {
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+      margin-bottom: 0.5rem;
+    }
+
+    /* ==========================================================================
+       8. CONTACT SECTION & FOOTER
+       ========================================================================== */
+    .contact-container {
+      text-align: center;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .contact-text {
+      color: var(--text-secondary);
+      font-size: 1.1rem;
+      margin-bottom: 2rem;
+    }
+
+    .social-links-large {
+      display: flex;
+      justify-content: center;
+      gap: 1.5rem;
+      margin-top: 2rem;
+    }
+
+    .social-icon-btn {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      color: var(--text-primary);
+      font-size: 1.3rem;
+      text-decoration: none;
+      transition: var(--transition);
+    }
+
+    .social-icon-btn:hover {
+      color: var(--accent);
+      border-color: var(--accent);
+      transform: translateY(-4px);
+      box-shadow: 0 5px 15px var(--accent-glow);
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem;
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+      border-top: 1px solid var(--border-color);
+      margin-top: 4rem;
+    }
+
+    /* ==========================================================================
+       9. RESPONSIVE DESIGN
+       ========================================================================== */
+    @media (max-width: 768px) {
+      nav { padding: 1rem 5%; }
+      .nav-links { display: none; }
+      
+      .hero {
+        flex-direction: column-reverse;
+        text-align: center;
+        padding-top: 6rem;
+        gap: 2rem;
+      }
+
+      .hero-description { margin: 0 auto 2rem; }
+      .hero-buttons { justify-content: center; }
+
+      .timeline::after { left: 31px; }
+      .timeline-item {
+        width: 100%;
+        padding-left: 70px;
+        padding-right: 25px;
+      }
+      .timeline-item::after { left: 23px; }
+      .right { left: 0%; }
+    }
+  </style>
 </head>
 <body>
 
-    <!-- Navigation Bar -->
-    <nav>
-        <a href="#" class="nav-logo">Your Name</a>
-        <ul class="nav-links">
-            <li><a href="#">Bio</a></li>
-            <li><a href="#">Papers</a></li>
-            <li><a href="#">Talks</a></li>
-            <li><a href="#">News</a></li>
-            <li><a href="#">Experience</a></li>
-            <li><a href="#">Projects</a></li>
-            <li><a href="#">Teaching</a></li>
+  <!-- Navigation -->
+  <nav>
+    <a href="#about" class="nav-logo">Lahave<span>.dev</span></a>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div class="nav-right">
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle Theme">
+        <i class="fas fa-moon"></i>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Hero / About Section -->
+  <section id="about" class="hero">
+    <div class="hero-content">
+      <p class="hero-subtitle">Hi, my name is</p>
+      <h1 class="hero-title">Lahave Faleschini.</h1>
+      <div class="hero-typewriter">
+        I am a <span class="typewriter-text" id="typewriter"></span>
+      </div>
+      <p class="hero-description">
+        Computer Science student at Florida Atlantic University passionate about software engineering, backend development, and sports analytics. I build full-stack web applications and REST APIs using Python, FastAPI, SQL, HTML, and CSS.
+      </p>
+      <div class="hero-buttons">
+        <a href="Lahave_Faleschini_Resume.pdf" class="btn btn-primary" download>
+          <i class="fas fa-file-pdf"></i> Resume
+        </a>
+        <a href="#projects" class="btn btn-secondary">
+          <i class="fas fa-code"></i> View Projects
+        </a>
+      </div>
+    </div>
+    
+    <!-- Headshot Portion -->
+    <div class="hero-avatar-container">
+      <!-- 
+        NOTE FOR DEPLOYMENT: 
+        1. Save your photo as 'headshot.jpg' and place it in the same folder as your index.html file.
+        2. If your photo has a different name (e.g., 'profile.jpg'), change the 'src' attribute below to match.
+        3. If the file is not found, the onerror attribute will automatically display the fallback icon.
+      -->
+      <img src="headshot.jpg" alt="Lahave Faleschini" class="hero-avatar" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=600';">
+    </div>
+  </section>
+
+  <!-- Skills Section -->
+  <section id="skills">
+    <h2 class="section-title">Technical Skills</h2>
+    <div class="skills-grid">
+      <div class="skill-card">
+        <i class="fab fa-python skill-icon"></i>
+        <div class="skill-name">Python</div>
+      </div>
+      <div class="skill-card">
+        <i class="fas fa-bolt skill-icon"></i>
+        <div class="skill-name">FastAPI</div>
+      </div>
+      <div class="skill-card">
+        <i class="fas fa-database skill-icon"></i>
+        <div class="skill-name">SQL</div>
+      </div>
+      <div class="skill-card">
+        <i class="fab fa-html5 skill-icon"></i>
+        <div class="skill-name">HTML5</div>
+      </div>
+      <div class="skill-card">
+        <i class="fab fa-css3-alt skill-icon"></i>
+        <div class="skill-name">CSS3</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects Section -->
+  <section id="projects">
+    <h2 class="section-title">Featured Projects</h2>
+    <div class="projects-grid">
+      
+      <!-- Project 1 -->
+      <div class="project-card">
+        <div>
+          <div class="project-header">
+            <i class="far fa-folder skill-icon"></i>
+            <div class="project-links">
+              <a href="https://github.com/lahave-faleschini" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fab fa-github"></i></a>
+            </div>
+          </div>
+          <h3 class="project-title">NBA Connections Game</h3>
+          <p class="project-desc">An interactive web-based sports trivia game that tests players on connections between NBA players, teams, and stats.</p>
+        </div>
+        <ul class="project-tags">
+          <li>Python</li>
+          <li>FastAPI</li>
+          <li>SQL</li>
+          <li>HTML/CSS</li>
         </ul>
-        <div class="nav-icons">
-            <i class="fas fa-search"></i>
-            <i class="fas fa-moon"></i>
-        </div>
-    </nav>
+      </div>
 
-    <!-- Main Hero Banner Section -->
-    <header class="hero-banner">
-        <div class="hero-container">
-            
-            <!-- Left Column: Profile Card -->
-            <div class="profile-sidebar">
-                <div class="avatar-container">
-                    <!-- Replace 'profile.jpg' with your photo's filename once uploaded -->
-                    <img src="https://via.placeholder.com/180" alt="Profile Photo" class="profile-avatar">
-                    <div class="avatar-badge">
-                        <i class="fas fa-coffee"></i>
-                    </div>
-                </div>
-                
-                <h1 class="profile-name">Your Name</h1>
-                <h2 class="profile-subname">Your Surname</h2>
-                <p class="profile-title">Developer & Researcher</p>
-                <p class="profile-org">GitHub Pages</p>
-                
-                <!-- Social Media / Contact Icons -->
-                <div class="social-icons">
-                    <a href="mailto:your.email@example.com" title="Email"><i class="fas fa-envelope"></i></a>
-                    <a href="#" title="X (Twitter)"><i class="fab fa-x-twitter"></i></a>
-                    <a href="#" title="Instagram"><i class="fab fa-instagram"></i></a>
-                    <a href="https://github.com/lahave-faleschini" title="GitHub" target="_blank"><i class="fab fa-github"></i></a>
-                    <a href="#" title="LinkedIn"><i class="fab fa-linkedin"></i></a>
-                    <a href="#" title="Google Scholar"><i class="fas fa-graduation-cap"></i></a>
-                </div>
+      <!-- Project 2 -->
+      <div class="project-card">
+        <div>
+          <div class="project-header">
+            <i class="far fa-folder skill-icon"></i>
+            <div class="project-links">
+              <a href="https://github.com/lahave-faleschini" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fab fa-github"></i></a>
             </div>
-
-            <!-- Right Column: About, Interests & Education -->
-            <div class="about-content">
-                <h2>About Me</h2>
-                <p class="about-text">
-                    I am a software developer and technical creator passionate about writing clean code, solving complex architectural challenges, and bringing ideas to life. My journey is focused on building functional, responsive web applications and studying algorithmic problem solving. Feel free to explore my projects or reach out if you'd like to collaborate!
-                </p>
-                
-                <!-- Download CV Button -->
-                <a href="#" class="cv-button">
-                    <i class="fas fa-download"></i> Download CV
-                </a>
-
-                <!-- Grid: Interests and Education -->
-                <div class="info-grid">
-                    
-                    <!-- Interests Column -->
-                    <div class="info-column">
-                        <h3>Interests</h3>
-                        <ul class="interests-list">
-                            <li>Python & Software Architecture</li>
-                            <li>Web Development & UI Design</li>
-                            <li>Mathematical Modeling & Calculus</li>
-                            <li>Open Source Projects</li>
-                        </ul>
-                    </div>
-
-                    <!-- Education Column -->
-                    <div class="info-column">
-                        <h3>Education</h3>
-                        <ul class="education-list">
-                            <!-- Education Item 1 -->
-                            <li class="education-item">
-                                <span class="education-icon"><i class="fas fa-graduation-cap"></i></span>
-                                <div>
-                                    <p class="edu-degree">B.Sc. in Computer Science</p>
-                                    <p class="edu-school">Your University Name</p>
-                                </div>
-                            </li>
-                            <!-- Education Item 2 -->
-                            <li class="education-item">
-                                <span class="education-icon"><i class="fas fa-graduation-cap"></i></span>
-                                <div>
-                                    <p class="edu-degree">Self-Directed Technical Specialization</p>
-                                    <p class="edu-school">Advanced Python & Mathematics</p>
-                                </div>
-                            </li>
-                        </ul>
-                    </div>
-
-                </div>
-            </div>
-
+          </div>
+          <h3 class="project-title">NBA Player & Stats REST API</h3>
+          <p class="project-desc">A robust RESTful API providing real-time and historical access to NBA team rosters, player statistics, and analytics data.</p>
         </div>
-    </header>
+        <ul class="project-tags">
+          <li>Python</li>
+          <li>FastAPI</li>
+          <li>SQL</li>
+        </ul>
+      </div>
 
+      <!-- Project 3 -->
+      <div class="project-card">
+        <div>
+          <div class="project-header">
+            <i class="far fa-folder skill-icon"></i>
+            <div class="project-links">
+              <a href="https://github.com/lahave-faleschini" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fab fa-github"></i></a>
+            </div>
+          </div>
+          <h3 class="project-title">Developer Portfolio</h3>
+          <p class="project-desc">A responsive single-page web application featuring dark/light theme options, modern glassmorphism UI elements, and interactive animations.</p>
+        </div>
+        <ul class="project-tags">
+          <li>HTML5</li>
+          <li>CSS3</li>
+          <li>JavaScript</li>
+        </ul>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Experience & Education Section -->
+  <section id="experience">
+    <h2 class="section-title">Experience & Education</h2>
+    <div class="timeline">
+      
+      <div class="timeline-item left">
+        <div class="timeline-content">
+          <div class="timeline-date">2026 - Present</div>
+          <h3 class="timeline-title">Golf Attendant</h3>
+          <div class="timeline-subtitle">Broken Sound Club</div>
+          <p>Delivering premium customer service and handling operations in a fast-paced environment.</p>
+        </div>
+      </div>
+
+      <div class="timeline-item right">
+        <div class="timeline-content">
+          <div class="timeline-date">2025 - Present</div>
+          <h3 class="timeline-title">B.S. in Computer Science</h3>
+          <div class="timeline-subtitle">Florida Atlantic University</div>
+          <p>Focusing on algorithms, data structures, backend system architecture, and software development.</p>
+        </div>
+      </div>
+
+      <div class="timeline-item left">
+        <div class="timeline-content">
+          <div class="timeline-date">2025 - 2026</div>
+          <h3 class="timeline-title">Cashier / Line Cook</h3>
+          <div class="timeline-subtitle">Cannoli Kitchen</div>
+          <p>Managed order workflows, customer communications, and teamwork under high-volume pressure.</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact">
+    <div class="contact-container">
+      <h2 class="section-title">Get In Touch</h2>
+      <p class="contact-text">
+        Whether you have a question, a project idea, or just want to say hi, my inbox is always open!
+      </p>
+      <a href="mailto:lahavefaleschini@gmail.com" class="btn btn-primary">Say Hello</a>
+      
+      <div class="social-links-large">
+        <a href="https://github.com/lahave-faleschini" target="_blank" rel="noopener noreferrer" class="social-icon-btn" aria-label="GitHub">
+          <i class="fab fa-github"></i>
+        </a>
+        <a href="https://www.linkedin.com/in/lahave-faleschini-2283b1220/" target="_blank" rel="noopener noreferrer" class="social-icon-btn" aria-label="LinkedIn">
+          <i class="fab fa-linkedin-in"></i>
+        </a>
+        <a href="https://www.instagram.com/lahavefaleschini/?hl=en" target="_blank" rel="noopener noreferrer" class="social-icon-btn" aria-label="Instagram">
+          <i class="fab fa-instagram"></i>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>Designed & Built by Lahave Faleschini &copy; 2026</p>
+  </footer>
+
+  <!-- JavaScript for Interactivity and Smooth Scrolling -->
+  <script>
+    // Theme Switcher (Dark / Light)
+    const themeToggleBtn = document.getElementById('themeToggle');
+    const themeIcon = themeToggleBtn.querySelector('i');
+
+    themeToggleBtn.addEventListener('click', () => {
+      const currentTheme = document.body.getAttribute('data-theme');
+      if (currentTheme === 'light') {
+        document.body.removeAttribute('data-theme');
+        themeIcon.className = 'fas fa-moon';
+      } else {
+        document.body.setAttribute('data-theme', 'light');
+        themeIcon.className = 'fas fa-sun';
+      }
+    });
+
+    // Smooth Scrolling Handler for Anchor Links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        const targetId = this.getAttribute('href');
+        if (targetId === '#') return;
+        
+        const targetElement = document.querySelector(targetId);
+        if (targetElement) {
+          targetElement.scrollIntoView({
+            behavior: 'smooth',
+            block: 'start'
+          });
+        }
+      });
+    });
+
+    // Typewriter Effect
+    const words = ["Software Developer.", "CS Student at FAU.", "Backend Enthusiast."];
+    let wordIndex = 0;
+    let charIndex = 0;
+    let isDeleting = false;
+    const typewriterElement = document.getElementById('typewriter');
+
+    function type() {
+      const currentWord = words[wordIndex];
+      
+      if (isDeleting) {
+        typewriterElement.textContent = currentWord.substring(0, charIndex - 1);
+        charIndex--;
+      } else {
+        typewriterElement.textContent = currentWord.substring(0, charIndex + 1);
+        charIndex++;
+      }
+
+      let typeSpeed = isDeleting ? 50 : 100;
+
+      if (!isDeleting && charIndex === currentWord.length) {
+        typeSpeed = 2000;
+        isDeleting = true;
+      } else if (isDeleting && charIndex === 0) {
+        isDeleting = false;
+        wordIndex = (wordIndex + 1) % words.length;
+        typeSpeed = 500;
+      }
+
+      setTimeout(type, typeSpeed);
+    }
+
+    document.addEventListener('DOMContentLoaded', type);
+  </script>
 </body>
 </html>
